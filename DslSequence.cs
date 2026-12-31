@@ -73,6 +73,8 @@ internal static partial class DslSequence
         return false;
     }
 
+    internal static bool IsProgressSetting(string name) => name == SaveField || DslAbilities.HasSetting(name);
+
     internal static bool HasModule(WorldGeneration world) => world && Mode.Selected &&
         WorldGeneration.runSettings.TryGetValue(SaveField, out var value) && value is true;
 

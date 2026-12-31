@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using HarmonyLib;
+using Newtonsoft.Json.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -24,6 +25,8 @@ internal static class QoLBridge
             typeof(PeakRoute), nameof(PeakRoute.SaveCall), "transpiler");
         Patch("WorldSizePatcher", "Resolve", nameof(ResolveSize));
         Patch("WorldSettingsRegistry", "BuildRows", nameof(BindSizes), "postfix");
+        Patch("SaveInspectorDocument", "WriteRunSettingsToRoot", nameof(ReadProgress));
+        Patch("SaveInspectorDocument", "WriteRunSettingsToRoot", nameof(WriteProgress), "postfix");
         Patch("SaveManager", "CanAutosave", nameof(AllowMidSave));
         Patch("SaveSaveMenuPatcher", "DoSave", nameof(AllowMidSave));
         Patch("SaveSlotListView", "CreateRow", nameof(ExcludeSave));
@@ -33,6 +36,19 @@ internal static class QoLBridge
         Patch("RadlinePatcher", "IsDisabled", nameof(KeepBarrier), "postfix");
         Patch("ExitConfirmationPatcher", "ShouldSkipExitConfirmation", nameof(KeepDisconnect), "postfix");
         Patch("CameraZoomPatcher", "HandleCameraPositionPrefix", nameof(AllowZoom));
+    }
+
+    private static void ReadProgress(object __instance, out JArray? __state) =>
+        __state = Traverse.Create(__instance).Property("Root").GetValue<JObject>()["runSettings"] as JArray;
+
+    private static void WriteProgress(object __instance, JArray? __state)
+    {
+        if (__state == null) return;
+        var root = Traverse.Create(__instance).Property("Root").GetValue<JObject>();
+        var settings = (JArray)root["runSettings"]!;
+        foreach (var entry in __state)
+            if (entry is JObject item && item["Item1"]?.Value<string>() is string name && DslSequence.IsProgressSetting(name))
+                settings.Add(item);
     }
 
     private static bool AllowSpawn() => !Mode.Up;

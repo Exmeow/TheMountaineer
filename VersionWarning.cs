@@ -13,14 +13,11 @@ internal static class VersionWarning
     internal static readonly Version Together = new(5, 5, 11);
     internal static readonly Version QoL = new(1, 1, 9);
     internal static readonly Version CuSaveManager = new(1, 4, 0);
+    internal static readonly Version CUCoreLib = new(1, 2, 1);
 
-    internal static IEnumerator Check(string game, Version? together, Version? qol, Version? manager, IEnumerable<string> installed)
+    internal static void Check(MonoBehaviour owner, string game, Version? together, Version? qol, Version? manager, Version? core)
     {
-        yield return null;
-        int unknown = 0;
-        foreach (string id in installed)
-            if (id is not (Plugin.Id or "net.cucorelib" or "CasualtiesMP" or QoLBridge.Id or CuSaveManagerBridge.Id)) unknown++;
-        Plugin.Log.LogInfo($"Casualties Unknown {game}; Together {together?.ToString() ?? "not installed"}; QoL Unknown {qol?.ToString() ?? "not installed"}; CuSaveManager {manager?.ToString() ?? "not installed"}");
+        Plugin.Log.LogInfo($"Casualties Unknown {game}; Together {together?.ToString() ?? "not installed"}; QoL Unknown {qol?.ToString() ?? "not installed"}; CuSaveManager {manager?.ToString() ?? "not installed"}; CUCoreLib {core?.ToString() ?? "not installed"}");
         var lines = new List<string>(5);
         if (game != Game)
             lines.Add(StoryText.Format("wrongGameVersion", game, Game));
@@ -30,13 +27,13 @@ internal static class VersionWarning
             lines.Add(StoryText.Format("wrongQoLVersion", qol, QoL));
         if (manager != null && manager != CuSaveManager)
             lines.Add(StoryText.Format("wrongCuSaveManagerVersion", manager, CuSaveManager));
-        if (unknown > 0) lines.Add(StoryText.Format("unknownMods", unknown));
-        if (lines.Count == 0) yield break;
+        if (core != null && core != CUCoreLib)
+            lines.Add(StoryText.Format("wrongCUCoreLibVersion", core, CUCoreLib));
+        if (lines.Count == 0) return;
 
         string message = string.Join("\n", lines);
         Plugin.Log.LogWarning(message);
-        if (Application.isBatchMode) yield break;
-        yield return Show(message, lines.Count);
+        if (!Application.isBatchMode) owner.StartCoroutine(Show(message, lines.Count));
     }
 
     private static IEnumerator Show(string message, int count)

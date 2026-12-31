@@ -173,7 +173,7 @@
     "wrongTogetherVersion": "检测到不正确的Together版本：{0} 本模组支持的是：{1}",
     "wrongQoLVersion": "检测到不正确的QoL Unknown版本：{0} 本模组支持的是：{1}",
     "wrongCuSaveManagerVersion": "检测到不正确的CuSaveManager版本：{0} 本模组支持的是：{1}",
-    "unknownMods": "检测到 {0} 个未知的模组",
+    "wrongCUCoreLibVersion": "检测到不正确的CUCoreLib版本：{0} 本模组支持的是：{1}",
     "versionRisk": "您将承担由此产生的一切问题，请勿向作者报告。",
     "versionOk": "确定",
     "returnTitle": "游戏结束 - 按 ESC 返回标题界面",

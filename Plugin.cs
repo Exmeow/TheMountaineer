@@ -7,10 +7,11 @@ using UnityEngine;
 
 namespace TheMountaineer;
 
-[BepInPlugin(Id, "The Mountaineer", "2027.01.01.3")]
+[BepInPlugin(Id, "The Mountaineer", "2027.01.01.4")]
 [BepInDependency("CasualtiesMP", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(QoLBridge.Id, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(CuSaveManagerBridge.Id, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(CUCoreLibBridge.Id, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
     public const string Id = "exmeow.themountaineer";
@@ -23,8 +24,9 @@ public sealed class Plugin : BaseUnityPlugin
         BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue("CasualtiesMP", out var together);
         BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue(QoLBridge.Id, out var qol);
         BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue(CuSaveManagerBridge.Id, out var manager);
-        StartCoroutine(VersionWarning.Check(Application.version, together?.Metadata.Version, qol?.Metadata.Version, manager?.Metadata.Version,
-            BepInEx.Bootstrap.Chainloader.PluginInfos.Keys));
+        BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue(CUCoreLibBridge.Id, out var core);
+        VersionWarning.Check(this, Application.version, together?.Metadata.Version, qol?.Metadata.Version,
+            manager?.Metadata.Version, core?.Metadata.Version);
         harmony = new Harmony(Id);
         try
         {
@@ -43,6 +45,7 @@ public sealed class Plugin : BaseUnityPlugin
             if (together != null) TogetherBridge.Install(harmony, together);
             if (qol?.Metadata.Version == VersionWarning.QoL) QoLBridge.Install(harmony, qol.Instance.GetType().Assembly);
             if (manager?.Metadata.Version == VersionWarning.CuSaveManager) CuSaveManagerBridge.Install(harmony, manager.Instance.GetType().Assembly);
+            if (core?.Metadata.Version == VersionWarning.CUCoreLib) CUCoreLibBridge.Install(harmony, core.Instance.GetType().Assembly);
             Mode.Register();
             StartCoroutine(DslAudio.Load());
             SkySystem.Initialize(transform);

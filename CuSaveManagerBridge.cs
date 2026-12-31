@@ -54,7 +54,7 @@ internal static class CuSaveManagerBridge
 
     private static void IncludeProgress(string __0, ref bool __result)
     {
-        if (__0 == DslSequence.SaveField || DslAbilities.HasSetting(__0)) __result = true;
+        if (DslSequence.IsProgressSetting(__0)) __result = true;
     }
 
     private static void AtExit(ref bool __result)
