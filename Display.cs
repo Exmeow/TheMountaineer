@@ -20,6 +20,17 @@ internal static class Display
         }
     }
 
+    internal static void Scanner(ScannerScript __instance)
+    {
+        if (!Mode.Active) return;
+        var line = __instance.scanLine;
+        var flip = new Vector3(1f, -1f, 1f);
+        __instance.scanBack.localScale = flip;
+        __instance.scanCenter.localScale = flip;
+        line.localScale = flip;
+        line.anchoredPosition = Vector2.Scale(line.anchoredPosition, flip);
+    }
+
     internal static float MarkerY(float worldY, float barHeight)
     {
         var world = WorldGeneration.world;

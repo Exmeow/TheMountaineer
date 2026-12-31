@@ -5,7 +5,7 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $dist = Join-Path $PSScriptRoot 'dist'
 New-Item -ItemType Directory -Force $dist | Out-Null
-$version = [Reflection.AssemblyName]::GetAssemblyName((Join-Path $PSScriptRoot 'bin\Release\netstandard2.1\TheMountaineer.dll')).Version.ToString(3)
+$version = ([xml](Get-Content -Raw (Join-Path $PSScriptRoot 'TheMountaineer.csproj'))).SelectSingleNode('/Project/PropertyGroup/Version').InnerText
 
 function Write-Archive($Name, $Entries) {
     $path = Join-Path $dist $Name

@@ -50,6 +50,8 @@ internal static class PatchSet
         Add(h, renderLights, typeof(SkySystem), nameof(SkySystem.AfterRenderLights), "postfix");
         Add(h, Iterator(typeof(WorldGeneration), "WorldGenerateStructures"), typeof(PatchSet), nameof(StructureAnchors), "transpiler");
         Add(h, Method(typeof(ArrowGuide), "Update"), typeof(WorldSetup), nameof(WorldSetup.Arrow), "prefix");
+        Add(h, Method(typeof(ScannerScript), "Start"), typeof(Display), nameof(Display.Scanner), "postfix");
+        Add(h, Method(typeof(ScannerScript), "Update"), typeof(PatchSet), nameof(ScannerSweep), "transpiler");
         Add(h, Method(typeof(WorldGeneration), "Update"), typeof(PatchSet), nameof(WorldUpdate), "transpiler");
         Add(h, Method(typeof(WorldGeneration), "ContinueRun"), typeof(PatchSet), nameof(ExitChecks), "transpiler");
         Add(h, Method(typeof(BlueHeart), "Update"), typeof(PatchSet), nameof(ReverseY), "transpiler");
@@ -83,6 +85,16 @@ internal static class PatchSet
         var entities = Iterator(typeof(WorldGeneration), "WorldPlaceEntities");
         Add(h, entities, typeof(PatchSet), nameof(Distribution), "transpiler");
         Add(h, entities, typeof(PatchSet), nameof(Stalactites), "transpiler");
+    }
+
+    private static Vector2 ScanDirection() => Mode.Active ? Vector2.up : Vector2.down;
+
+    private static IEnumerable<CodeInstruction> ScannerSweep(IEnumerable<CodeInstruction> instructions)
+    {
+        var codes = instructions.ToList();
+        var down = AccessTools.PropertyGetter(typeof(Vector2), nameof(Vector2.down));
+        Swap(codes.Single(c => c.Calls(down)), Method(typeof(PatchSet), nameof(ScanDirection)));
+        return codes;
     }
 
     private static bool SafeCeiling(float hit, float origin, float clearance) =>

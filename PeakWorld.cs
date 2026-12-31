@@ -88,9 +88,8 @@ internal static class PeakWorld
         float caveChunks = world.chunkWidth * (PeakTerrain.BaseRows / (float)WorldGeneration.CHUNKSIZE);
         for (int i = 0; i < Mathf.CeilToInt(28 * caveChunks); i++)
         {
-            bool algae = i >= 10 * caveChunks;
-            FluidManager.main.StartFill(new Vector2Int(rng.Next(2, PeakTerrain.Width - 2), rng.Next(1, PeakTerrain.BaseRows)),
-                algae ? (byte)2 : (byte)1, algae ? 128 : 400);
+            int maxFill = i < 10 * caveChunks ? 400 : 128;
+            FluidManager.main.StartFill(new Vector2Int(rng.Next(2, PeakTerrain.Width - 2), rng.Next(1, PeakTerrain.BaseRows)), 1, maxFill);
             if (i % 256 == 255) yield return null;
         }
         SkySystem.UploadPeakWall();
