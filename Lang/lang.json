@@ -168,10 +168,12 @@
     "第二天清晨，桌上的终端发出一声轻响，屏幕自动亮起。\n\n幽蓝的界面中央，清晰地显示着四个字：\n\n“会议通知”。\n\n你作为研究员的新生活，已经正式开始了。\n"
   ],
   "UI": {
-    "versionWarning": "警告",
+    "versionWarning": "[登山者] 警告",
     "wrongGameVersion": "检测到不正确的游戏版本：{0} 本模组支持的是：{1}",
     "wrongTogetherVersion": "检测到不正确的Together版本：{0} 本模组支持的是：{1}",
     "wrongQoLVersion": "检测到不正确的QoL Unknown版本：{0} 本模组支持的是：{1}",
+    "wrongCuSaveManagerVersion": "检测到不正确的CuSaveManager版本：{0} 本模组支持的是：{1}",
+    "unknownMods": "检测到 {0} 个未知的模组",
     "versionRisk": "您将承担由此产生的一切问题，请勿向作者报告。",
     "versionOk": "确定",
     "returnTitle": "游戏结束 - 按 ESC 返回标题界面",

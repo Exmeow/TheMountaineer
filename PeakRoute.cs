@@ -129,7 +129,7 @@ internal static class PeakRoute
         return SaveSystem.Zip(save.ToString(Formatting.None));
     }
 
-    private static uint? ReadRoute(JObject save)
+    internal static uint? ReadRoute(JObject save)
     {
         JToken? route = save[SaveField];
         if (route == null) return null;
