@@ -234,7 +234,7 @@ internal static partial class DslSequence
     {
         if (!world || !Mode.Selected) return;
         var state = runs.GetOrCreateValue(world);
-        state.BlurStartedAt = Time.unscaledTimeAsDouble;
+        state.BlurStartedAt = Time.timeAsDouble;
         DslAudio.PlayCargoRinging(world);
     }
 
@@ -244,7 +244,7 @@ internal static partial class DslSequence
         DslAbilities.Reward(world);
         if (TeamDsl.Enabled && TogetherBridge.IsRunning && TeamEnding.Dedicated)
         {
-            Restore(world);
+            if (!HasModule(world)) BeginCutscene(world);
             return;
         }
         TriggerCoreEffects(world);
@@ -264,13 +264,39 @@ internal static partial class DslSequence
         var state = runs.GetOrCreateValue(world);
         Restore(world);
         state.Started = true;
-        state.StartedAt = Time.unscaledTimeAsDouble;
+        state.StartedAt = Time.timeAsDouble;
+        NormalizeSpeed(PlayerCamera.main);
+    }
+
+    internal static bool SpeedLocked
+    {
+        get
+        {
+            var world = WorldGeneration.world;
+            return world && runs.TryGetValue(world, out var state) && state.Started;
+        }
+    }
+
+    internal static void TickServerSpeed()
+    {
+        var world = WorldGeneration.world;
+        if (!world || !runs.TryGetValue(world, out var state) || !state.Started) return;
+        if (Time.timeAsDouble - state.StartedAt >= OpenAt + RevealDelay + UnlockDelay)
+            state.Started = false;
+        else NormalizeSpeed(null);
+    }
+
+    private static void NormalizeSpeed(PlayerCamera? camera)
+    {
+        if (Time.timeScale == 0f || Time.timeScale == 1f) return;
+        if (camera && !TogetherBridge.IsRunning) camera!.SetTimeScale(PlayerCamera.SpeedType.Normal, false, true);
+        else if (!TogetherBridge.IsClient) Time.timeScale = 1f;
     }
 
     internal static float Blur(WorldGeneration world)
     {
         if (!world || !runs.TryGetValue(world, out var state) || double.IsNegativeInfinity(state.BlurStartedAt)) return 0f;
-        float remaining = Mathf.Clamp01(1f - (float)((Time.unscaledTimeAsDouble - state.BlurStartedAt) / BlurSeconds));
+        float remaining = Mathf.Clamp01(1f - (float)((Time.timeAsDouble - state.BlurStartedAt) / BlurSeconds));
         return remaining * remaining;
     }
 
@@ -287,7 +313,7 @@ internal static partial class DslSequence
         if (!hasState && !HasModule(world)) return;
         state ??= runs.GetOrCreateValue(world);
 
-        double now = Time.unscaledTimeAsDouble;
+        double now = Time.timeAsDouble;
         float unscaledDt = Time.unscaledDeltaTime;
         var camera = PlayerCamera.main;
         if (state.Overseer != null)
@@ -312,7 +338,7 @@ internal static partial class DslSequence
         float cutsceneLoopVol = 0f;
         if (state.LoopStarted)
         {
-            float loopAge = (float)(now - state.LoopStartedAt);
+            float loopAge = (float)(Time.unscaledTimeAsDouble - state.LoopStartedAt);
             if (loopAge >= 0f && loopAge < 15f)
             {
                 float ramp = Mathf.Clamp01(loopAge / LoopRampSeconds);
@@ -352,6 +378,7 @@ internal static partial class DslSequence
 
     private static void TickCutscene(WorldGeneration world, RunState state, PlayerCamera? camera, double now)
     {
+        NormalizeSpeed(camera);
         if (state.RevealedAt >= 0.0)
         {
             float revealAge = (float)(now - state.RevealedAt);
@@ -359,7 +386,7 @@ internal static partial class DslSequence
             if (!state.LoopStarted && revealAge >= DslIntrusionEffect.LockAt)
             {
                 state.LoopStarted = true;
-                state.LoopStartedAt = now;
+                state.LoopStartedAt = Time.unscaledTimeAsDouble;
                 state.Loop = DslAudio.EnsurePanelLoop(world);
             }
         }

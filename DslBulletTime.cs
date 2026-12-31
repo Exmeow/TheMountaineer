@@ -36,7 +36,8 @@ internal static class DslBulletTime
         DslAudio.PlayBullet(world, true);
     }
 
-    private static bool AllowSpeed(Speed speed) => !DslProgress.IgnoreSpeed(IsActive, speed is Speed.Fast or Speed.SuperFast);
+    private static bool AllowSpeed(Speed speed) => speed is Speed.Normal or Speed.Paused ||
+        (!DslSequence.SpeedLocked && !DslProgress.IgnoreSpeed(IsActive, speed is Speed.Fast or Speed.SuperFast));
     private static void Hud(PlayerCamera __instance)
     {
         if (IsApplying && !PauseHandler.paused) __instance.timescaleText.text = StoryText.Get("speed");

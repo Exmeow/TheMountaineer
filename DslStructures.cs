@@ -423,7 +423,7 @@ internal sealed class DslBackdrop : MonoBehaviour
         if (flash != DslFlash.Pulse)
         {
             Layout.Consumed.Add(anchor);
-            core.FinalAt = Time.unscaledTimeAsDouble;
+            core.FinalAt = Time.timeAsDouble;
             core.Inside.Clear();
             core.NextInside.Clear();
         }
@@ -442,8 +442,8 @@ internal sealed class DslBackdrop : MonoBehaviour
         if (!world || world.generatingWorld || !world.worldExists) return;
         bool paused = Time.timeScale <= 0f;
         bool authority = !TogetherBridge.IsClient;
-        float elapsed = Time.unscaledDeltaTime;
-        double now = Time.unscaledTimeAsDouble;
+        float elapsed = Time.deltaTime;
+        double now = Time.timeAsDouble;
         Body? local = PlayerCamera.main ? PlayerCamera.main.body : null;
         if (authority && !paused)
         {

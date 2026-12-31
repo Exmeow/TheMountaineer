@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace TheMountaineer;
 
-[BepInPlugin(Id, "The Mountaineer", "2027.01.01.2")]
+[BepInPlugin(Id, "The Mountaineer", "2027.01.01.3")]
 [BepInDependency("CasualtiesMP", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(QoLBridge.Id, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(CuSaveManagerBridge.Id, BepInDependency.DependencyFlags.SoftDependency)]
@@ -69,6 +69,7 @@ public sealed class Plugin : BaseUnityPlugin
         if (!dedicated) PostProcessSystem.SyncCurrentFrame();
         if (EndingRoom.Active) return;
         if (!dedicated) DslSequence.Tick();
+        else DslSequence.TickServerSpeed();
         if (network && TogetherBridge.IsServer) TeamDsl.Publish();
         if (!dedicated) PeakStory.Tick();
     }

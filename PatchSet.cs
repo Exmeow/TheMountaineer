@@ -60,7 +60,7 @@ internal static class PatchSet
         foreach (string name in new[] { "PlayerLayerDepthMeters", "PlayerLayerDepthUnits", "RadlineLayerDepthMeters", "RadlineLayerDepthUnits" })
             Add(h, Method(typeof(WorldGeneration), name), typeof(PatchSet), nameof(UpY), "transpiler");
         Add(h, Method(typeof(WoundView), nameof(WoundView.UpdateView)), typeof(PatchSet), nameof(RadiationAlert), "transpiler");
-        Add(h, Method(typeof(MusicManager), "Update"), typeof(PatchSet), nameof(RadiationAlert), "transpiler");
+        Add(h, Method(typeof(MusicManager), "Update"), typeof(PatchSet), nameof(RadiationMusic), "transpiler");
         Add(h, Method(typeof(RadiationLine), "Update"), typeof(DslSequence), nameof(DslSequence.UpdateBarrier), "prefix");
         Add(h, Method(typeof(CargoDrillPod), "Update"), typeof(DslSequence), nameof(DslSequence.AllowPod), "prefix");
         Add(h, Method(typeof(CargoDrillPod), nameof(CargoDrillPod.OnUse)), typeof(DslSequence), nameof(DslSequence.UsePod), "prefix");
@@ -178,6 +178,9 @@ internal static class PatchSet
         if (Mode.Active) v.y = -v.y;
         return v;
     }
+    private static IEnumerable<CodeInstruction> RadiationMusic(IEnumerable<CodeInstruction> instructions) =>
+        RadiationAlert(UpY(instructions));
+
     private static IEnumerable<CodeInstruction> RadiationAlert(IEnumerable<CodeInstruction> instructions)
     {
         var active = AccessTools.Field(typeof(RadiationLine), nameof(RadiationLine.active));
