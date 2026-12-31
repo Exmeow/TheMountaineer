@@ -1,0 +1,8 @@
+将下面的文本中的目录改为游戏的实际目录，并保存为文件 Local.props 。
+游戏目录中需要存在Together dll文件才能正常编译，位置为：BepInEx\plugins\Together。
+
+<Project>
+  <PropertyGroup>
+    <GameRoot>D:\SteamLibrary\steamapps\common\Casualties Unknown</GameRoot>
+  </PropertyGroup>
+</Project>

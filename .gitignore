@@ -1,0 +1,59 @@
+# Ignore everything unless explicitly allowed below.
+*
+!/.gitignore
+
+# Mod sources and build entry points.
+!/*.cs
+!/TheMountaineer.csproj
+!/Local.props.example
+!/build.ps1
+!/package.ps1
+!/build-and-deploy.cmd
+!/build-and-deploy.ps1
+
+!/Native/
+!/Native/*.cpp
+!/Native/*.h
+!/Native/*.hlsl
+!/Native/build.cmd
+
+# External audio shipped with the plugin.
+!/Lang/
+!/Lang/lang.json
+!/Audio/
+!/Audio/DSL/
+!/Audio/DSL/*.wav
+!/Audio/DSL/*.ogg
+!/Audio/Peak/
+!/Audio/Peak/*.ogg
+!/Audio/Ending/
+!/Audio/Ending/*.wav
+!/Audio/Ending/*.ogg
+!/Ending/
+!/art/
+!/art/Ending_*.png
+!/Ending/*.png
+!/Audio/Thunder/
+!/Audio/Thunder/*.ogg
+!/Audio/Shockwave/
+!/Audio/Shockwave/*.ogg
+
+# Shipped Moodle textures (loaded from Moodles/ after installation).
+!/shockwave.png
+!/planet.png
+!/wooden_scaffolding.png
+!/wooden_scaffolding_item.png
+!/DSL_chip.png
+!/ui_icon.png
+!/disconnect_*.png
+
+# DSL source art (embedded in TheMountaineer.dll).
+!/DSL_base.png
+!/DSL_emitting.png
+!/DSL_screenTime.png
+!/clock.png
+!/oversee.png
+!/bullet_time.png
+
+# Local tests, runners, player copies, and evidence.
+/Checks/

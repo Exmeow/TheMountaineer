@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GameRoot Condition="'$(CASUALTIES_UNKNOWN_ROOT)' != ''">$(CASUALTIES_UNKNOWN_ROOT)</GameRoot>
+  </PropertyGroup>
+  <Import Project="Local.props" Condition="Exists('Local.props')" />
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>TheMountaineer</AssemblyName>
+    <Version>2027.01.01</Version>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GameRoot Condition="'$(GameRoot)' == ''">$(MSBuildThisFileDirectory)..\..</GameRoot>
+    <Managed>$(GameRoot)\CasualtiesUnknown_Data\Managed</Managed>
+    <Core>$(GameRoot)\BepInEx\core</Core>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="Audio\*\*.wav;Audio\*\*.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Lang\lang.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Lang\lang.json" LogicalName="Lang.lang.json" />
+    <EmbeddedResource Include="Ending/steelplate.png;Ending/heatresistantalloy.png;Ending/button.png;Ending/sun.png" LogicalName="Ending.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="art/Ending_*.png" LogicalName="Ending.%(Filename)%(Extension)" />
+    <Compile Remove="Checks\**\*.cs" />
+    <Reference Include="Assembly-CSharp"><HintPath>$(Managed)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="CasualtiesMP"><HintPath>$(GameRoot)\BepInEx\plugins\Together\CasualtiesMP.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LiteEntitySystem"><HintPath>$(GameRoot)\BepInEx\plugins\Together\LiteEntitySystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LiteNetLib"><HintPath>$(GameRoot)\BepInEx\plugins\Together\LiteNetLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(Core)\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(Core)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(Managed)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(Managed)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Managed)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(Managed)\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.Physics2DModule"><HintPath>$(Managed)\UnityEngine.Physics2DModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(Managed)\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TilemapModule"><HintPath>$(Managed)\UnityEngine.TilemapModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.GridModule"><HintPath>$(Managed)\UnityEngine.GridModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(Managed)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(Managed)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(Managed)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Core.Runtime"><HintPath>$(Managed)\Unity.RenderPipelines.Core.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Managed)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <EmbeddedResource Include="wooden_scaffolding.png;wooden_scaffolding_item.png" />
+    <EmbeddedResource Include="DSL_chip.png;ui_icon.png" />
+    <EmbeddedResource Include="disconnect_*.png" />
+    <None Include="shockwave.png" CopyToOutputDirectory="PreserveNewest" TargetPath="Moodles\shockwave.png" />
+    <None Include="planet.png" CopyToOutputDirectory="PreserveNewest" TargetPath="Moodles\planet.png" />
+    <EmbeddedResource Include="DSL_base.png" LogicalName="TheMountaineer.DSL_base.png" />
+    <EmbeddedResource Include="DSL_emitting.png" LogicalName="TheMountaineer.DSL_emitting.png" />
+    <EmbeddedResource Include="DSL_screenTime.png" LogicalName="TheMountaineer.DSL_screenTime.png" />
+    <EmbeddedResource Include="clock.png" LogicalName="TheMountaineer.clock.png" />
+    <EmbeddedResource Include="oversee.png" LogicalName="TheMountaineer.oversee.png" />
+    <EmbeddedResource Include="bullet_time.png" LogicalName="TheMountaineer.bullet_time.png" />
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(Managed)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule"><HintPath>$(Managed)\UnityEngine.UnityWebRequestModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule"><HintPath>$(Managed)\UnityEngine.UnityWebRequestAudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime"><HintPath>$(Managed)\Unity.RenderPipelines.Universal.Runtime.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
