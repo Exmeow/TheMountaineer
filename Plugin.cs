@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace TheMountaineer;
 
-[BepInPlugin(Id, "The Mountaineer", "2027.01.01.4")]
+[BepInPlugin(Id, "The Mountaineer", "2027.01.01.5")]
 [BepInDependency("CasualtiesMP", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(QoLBridge.Id, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(CuSaveManagerBridge.Id, BepInDependency.DependencyFlags.SoftDependency)]

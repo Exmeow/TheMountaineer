@@ -8,7 +8,7 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <AssemblyName>TheMountaineer</AssemblyName>
-    <Version>2027.01.01.4</Version>
+    <Version>2027.01.01.5</Version>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <GameRoot Condition="'$(GameRoot)' == ''">$(MSBuildThisFileDirectory)..\..</GameRoot>
     <Managed>$(GameRoot)\CasualtiesUnknown_Data\Managed</Managed>

@@ -10,6 +10,8 @@ internal static class CUCoreLibBridge
 
     internal static void Install(Harmony harmony, Assembly assembly)
     {
+        var chunk = assembly.GetType("CUCoreLib.Networking.MultiplayerTileChunk", true)!;
+        PatchSet.Add(harmony, PatchSet.Method(chunk, "Apply"), typeof(WoodenScaffold), nameof(WoodenScaffold.DecodeTiles), "transpiler");
         var patches = assembly.GetType("CUCoreLib.Patches.SaveSystemPatches", true)!;
         harmony.Patch(PatchSet.Method(patches, "TupleListToDic_Prefix"),
             prefix: new HarmonyMethod(typeof(CUCoreLibBridge), nameof(KeepProgress)),

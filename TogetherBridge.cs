@@ -90,6 +90,7 @@ internal static class TogetherBridge
         {
             if (supported)
             {
+                TeamScaffold.Install(h);
                 TeamDsl.Install();
                 TeamLife.Install(h);
                 TeamRoute.Install(h);

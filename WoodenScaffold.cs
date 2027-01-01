@@ -1,3 +1,7 @@
+using System.Linq;
+using LiteNetLib;
+using LiteNetLib.Utils;
+using Together;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -89,10 +93,16 @@ internal static class WoodenScaffold
 
     private static void Place(Body body, Item item)
     {
+        if (TeamDsl.Enabled && TogetherBridge.IsClient) return;
+        PlaceAt(body, item, body.targetLookPos - body.transform.position);
+    }
+
+    internal static void PlaceAt(Body body, Item item, Vector2 direction)
+    {
         if (!body.canPlaceBlock || item.condition <= 0) return;
         var world = WorldGeneration.world;
         var origin = body.transform.position;
-        Vector2 target = origin + (body.targetLookPos - origin).normalized * 5f;
+        Vector2 target = (Vector2)origin + direction.normalized * 5f;
         var hit = Physics2D.Linecast(origin, target, LayerMask.GetMask("Ground"));
         if (hit) target = hit.point + hit.normal * .2f;
         var cell = world.WorldToBlockPos(target);
@@ -167,7 +177,7 @@ internal static class WoodenScaffold
                 typeof(WoodenScaffold), nameof(DecodeTiles), "transpiler");
     }
 
-    private static IEnumerable<CodeInstruction> DecodeTiles(IEnumerable<CodeInstruction> instructions)
+    internal static IEnumerable<CodeInstruction> DecodeTiles(IEnumerable<CodeInstruction> instructions)
     {
         foreach (var op in instructions)
         {
@@ -175,5 +185,47 @@ internal static class WoodenScaffold
                 yield return new CodeInstruction(OpCodes.Call, PatchSet.Method(typeof(ScaffoldRules), nameof(ScaffoldRules.Decode)));
             yield return op;
         }
+    }
+}
+
+internal static class TeamScaffold
+{
+    private const string Channel = "themountaineer.scaffold.place";
+
+    internal static void Install(Harmony harmony)
+    {
+        Multiplayer.RegisterCustomServerReceiver(Channel, Receive);
+        PatchSet.Add(harmony, PatchSet.Method(typeof(Body_UseItemInHand_MultiplayerPatch), "AnnouncePredictedUse"),
+            typeof(TeamScaffold), nameof(Request), "prefix");
+    }
+
+    private static bool Request(ushort __0)
+    {
+        if (!Net.IsClient || !NetObjectRegistry.TryGetSyncInfoLive(new knetid(__0), out var info) ||
+            !info.item || info.item.id != WoodenScaffold.Id) return true;
+        var body = ScavPlayer.LocalPlayer.body;
+        if (!body || !body.canPlaceBlock) return false;
+        Vector2 direction = (body.targetLookPos - body.transform.position).normalized;
+        var writer = Multiplayer.CreateNamedWriter(Channel);
+        writer.Put((byte)WorldGeneration.world.biomeDepth);
+        writer.Put(__0);
+        writer.Put(direction.x);
+        writer.Put(direction.y);
+        Net.Client_Send(DeliveryMethod.ReliableOrdered, writer);
+        return false;
+    }
+
+    private static void Receive(ScavPlayer player, NetDataReader reader)
+    {
+        var world = WorldGeneration.world;
+        var body = player.body;
+        if (!Mode.Active || !world.worldExists || world.generatingWorld || EndingRoom.Active || SummitFilm.Active ||
+            !body || !body.conscious || reader.AvailableBytes != 11 || reader.GetByte() != world.biomeDepth ||
+            !NetObjectRegistry.TryGetSyncInfoLive(new knetid(reader.GetUShort()), out var info)) return;
+        var item = info.item;
+        if (!item || item.id != WoodenScaffold.Id || !body.GetAllItemsThorough().Contains(item)) return;
+        var direction = new Vector2(reader.GetFloat(), reader.GetFloat());
+        if (!(direction.sqrMagnitude is > .99f and < 1.01f)) return;
+        WoodenScaffold.PlaceAt(body, item, direction);
     }
 }
