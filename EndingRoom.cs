@@ -105,6 +105,7 @@ internal sealed partial class EndingRoom : MonoBehaviour
         assets.Add(ButtonFrame);
         var steel=AssembleFacility();
         var terminal=Instantiate(Resources.Load<GameObject>("terminal"),At(202,220),Quaternion.identity,transform);
+        if (TogetherBridge.IsRunning) TeamEnding.KeepTerminalLocal(terminal);
         var building=terminal.GetComponent<BuildingEntity>();
         building.indestructible=building.skipDescriptionSet=true;
         building.description=string.Empty;
@@ -138,6 +139,7 @@ internal sealed partial class EndingRoom : MonoBehaviour
         StartCoroutine(PrepareNews());
         speech = Instantiate(body.talker.text,transform);
         speech.renderer.forceRenderingOff = false;
+        speech.renderer.enabled = true;
         speech.gameObject.SetActive(true);
         speech.text = "";
         speech.richText = false;

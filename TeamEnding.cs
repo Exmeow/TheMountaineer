@@ -35,6 +35,8 @@ internal static class TeamEnding
     internal static void PlaceLocalOnBed(Vector2 position) => ScavPlayer.LocalPlayer.netBody.SetBodyPosition(position);
     internal static string LocalName() => ScavPlayer.LocalPlayer.playerName;
 
+    internal static void KeepTerminalLocal(GameObject terminal) =>
+        terminal.AddComponent<KrokoshaScavMultiGameObjectNetworkTracker_FORCEIGNORE>();
     internal static void Install(Harmony h)
     {
         h.CreateReversePatcher(PatchSet.Method(typeof(MinigameBase), nameof(MinigameBase.StartMinigame)),

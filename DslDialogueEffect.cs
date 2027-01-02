@@ -446,6 +446,8 @@ internal sealed class DslDialogueEffect
         clone.transform.localPosition = Vector3.zero;
         clone.transform.localScale = source.transform.localScale * scale;
         var tmp = clone.GetComponent<TextMeshPro>();
+        tmp.renderer.enabled = true;
+        tmp.renderer.forceRenderingOff = false;
         tmp.text = string.Empty;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.sortingOrder = source.sortingOrder + orderOffset;

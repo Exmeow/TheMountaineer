@@ -118,6 +118,7 @@ internal static class TeamDsl
         writer.Put(MetadataItem.Remaining);
         writer.Put(DslAbilities.IsClockActive(world));
         writer.Put(DslBulletTime.Owns(world));
+        writer.Put(DslSequence.HasModule(world));
         Net.Server_SendToClientsVeryReliable(writer, ServerMain.AllClientIdsExceptHost);
     }
 
@@ -133,6 +134,7 @@ internal static class TeamDsl
         DslAbilities.SetClockActive(world, reader.GetBool());
         if (reader.GetBool()) DslBulletTime.Begin(world);
         else DslBulletTime.End(world);
+        if (reader.AvailableBytes > 0 && reader.GetBool()) DslSequence.Restore(world);
         if (DslAbilities.GetMetadata(world) <= 0) DslSequence.EndOverseer(world, false);
     }
 }
